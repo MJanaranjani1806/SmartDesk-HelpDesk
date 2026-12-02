@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | SmartDesk{% endblock %}
+
+{% block page_heading %}My Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- Welcome Section -->
+<div class="customer-welcome">
+
+    <div class="welcome-text">
+        <span class="welcome-label">CUSTOMER PORTAL</span>
+
+        <h2>Welcome to SmartDesk 👋</h2>
+
+        <p>
+            Track your support requests and stay updated
+            on their progress.
+        </p>
+    </div>
+
+    <div class="welcome-actions">
+
+        <a href="{% url 'ticket_create' %}" class="create-ticket-btn">
+            + Create Ticket
+        </a>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- Statistics Cards -->
+<div class="stats-grid customer-stats">
+
+    <div class="stat-card">
+        <div class="stat-label">
+            Total Tickets
+        </div>
+
+        <h2>{{ tickets.count }}</h2>
+
+        <span>All support requests</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">
+            Pending Tickets
+        </div>
+
+        <h2>{{ open_count }}</h2>
+
+        <span>Waiting for support</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">
+            In Progress
+        </div>
+
+        <h2>{{ in_progress_count }}</h2>
+
+        <span>Currently being handled</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">
+            High Priority
+        </div>
+
+        <h2>{{ high_count }}</h2>
+
+        <span>Needs attention</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">
+            Resolved Tickets
+        </div>
+
+        <h2>{{ resolved_count }}</h2>
+
+        <span>Successfully completed</span>
+    </div>
+
+</div>
+
+
+<!-- Recent Tickets -->
+<div class="table-card customer-ticket-card" id="tickets">
+
+    <div class="section-header">
+        <div>
+            <h3>My Support Tickets</h3>
+            <p>View and track your recent requests.</p>
+        </div>
+
+        <span class="ticket-count">
+            {{ tickets.count }} Tickets
+        </span>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Ticket</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th>Created Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for ticket in tickets %}
+
+            <tr>
+                <td>
+                    <a href="{% url 'ticket_detail' ticket.pk %}">
+                        {{ ticket.title }}
+                    </a>
+                </td>
+
+                <td>{{ ticket.category }}</td>
+
+                <td>
+                    <span class="priority-{{ ticket.priority|lower }}">
+                        {{ ticket.priority }}
+                    </span>
+                </td>
+
+                <td>{{ ticket.created_at|date:"M d, Y" }}</td>
+
+                <td>
+                    {% if ticket.status == 'Pending' %}
+                        <span class="status-pending">Pending</span>
+
+                    {% elif ticket.status == 'In Progress' %}
+                        <span class="status-progress">In Progress</span>
+
+                    {% elif ticket.status == 'Resolved' %}
+                        <span class="status-resolved">Resolved</span>
+
+                    {% else %}
+                        {{ ticket.status }}
+                    {% endif %}
+                </td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="5" class="empty-tickets">
+                    <div class="empty-icon">▤</div>
+
+                    <strong>No support tickets yet</strong>
+
+                    <p>Create your first ticket to get support.</p>
+
+                    <a href="{% url 'ticket_create' %}" class="create-ticket-btn">
+                        Create Your First Ticket
+                    </a>
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

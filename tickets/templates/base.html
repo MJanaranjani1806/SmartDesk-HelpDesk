@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Smart Helpdesk{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'tickets/style.css' %}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <span>Smart<span class="brand-highlight">Desk</span></span>
+        </div>
+
+        <p class="menu-heading">WORKSPACE</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="{% url 'ticket_list' %}" class="menu-item active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{% url 'ticket_list' %}#tickets" class="menu-item">
+                <span>▤</span> All Tickets
+            </a>
+
+            <a href="{% url 'ticket_create' %}" class="menu-item">
+                <span>＋</span> Create Ticket
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Support Team</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>{% block page_heading %}Dashboard{% endblock %}</h2>
+                <p>Manage your support operations</p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="online-dot"></span>
+                <span>System Online</span>
+            </div>
+        </header>
+
+       <section class="page-content">
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="success-message">
+                ✓ {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+
+</section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

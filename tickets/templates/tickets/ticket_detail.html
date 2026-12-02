@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block title %}Ticket Details | SmartDesk{% endblock %}
+
+{% block page_heading %}Ticket Details{% endblock %}
+
+{% block content %}
+
+<div class="ticket-detail-page">
+
+    <!-- Ticket Header -->
+    <div class="ticket-detail-header">
+
+        <div>
+            <span class="detail-label">TICKET DETAILS</span>
+
+            <h2>{{ ticket.title }}</h2>
+
+            <p class="detail-ticket-id">
+                Ticket #{{ ticket.id }}
+            </p>
+        </div>
+
+        <div class="ticket-detail-badges">
+            <span class="priority-badge priority-{{ ticket.priority|lower }}">
+                {{ ticket.priority }} Priority
+            </span>
+
+            <span class="status-badge status-{{ ticket.status|lower|cut:' ' }}">
+                {{ ticket.status }}
+            </span>
+        </div>
+
+    </div>
+
+    <!-- Description -->
+    <div class="detail-card">
+
+        <h3>Ticket Description</h3>
+
+        <div class="ticket-description">
+            {{ ticket.description|linebreaksbr }}
+        </div>
+
+    </div>
+
+    <!-- Ticket Information -->
+    <div class="detail-card">
+
+        <h3>Ticket Information</h3>
+
+        <div class="ticket-info-grid">
+
+            <div class="ticket-info-item">
+                <span>Category</span>
+                <strong>{{ ticket.category }}</strong>
+            </div>
+
+            <div class="ticket-info-item">
+                <span>Priority</span>
+                <strong>{{ ticket.priority }}</strong>
+            </div>
+
+            <div class="ticket-info-item">
+                <span>Current Status</span>
+                <strong>{{ ticket.status }}</strong>
+            </div>
+
+            <div class="ticket-info-item">
+                <span>Created On</span>
+                <strong>
+                    {{ ticket.created_at|date:"d M Y, h:i A" }}
+                </strong>
+            </div>
+
+            <div class="ticket-info-item">
+                <span>Last Updated</span>
+                <strong>
+                    {{ ticket.updated_at|date:"d M Y, h:i A" }}
+                </strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Actions -->
+    <div class="ticket-detail-actions">
+
+        <a href="{% url 'ticket_list' %}" class="detail-back-btn">
+            ← Back to Dashboard
+        </a>
+
+        <div class="detail-action-right">
+
+            <a href="{% url 'ticket_edit' ticket.pk %}"
+               class="detail-edit-btn">
+                ✎ Edit Ticket
+            </a>
+
+            <a href="{% url 'ticket_delete' ticket.pk %}"
+               class="detail-delete-btn">
+                🗑 Delete Ticket
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
